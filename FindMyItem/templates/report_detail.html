@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ report.title }}{% endblock %}
+{% block content %}
+<section class="section wrap detail-section">
+  <a class="back-link" href="{% url 'report_list' %}">← Back to reports</a>
+  <div class="detail-grid">
+    <div class="detail-photo">
+      {% if report.photo %}<img src="{{ report.photo.url }}" alt="{{ report.title }}">{% else %}<img src="{% static 'images/item-placeholder.svg' %}" alt="Illustration placeholder for {{ report.title }}">{% endif %}
+      <span class="status-badge {{ report.kind }}">{{ report.get_kind_display }}</span>
+    </div>
+    <article class="detail-content">
+      {% if report.is_resolved %}<span class="resolved-label">✓ This report is resolved</span>{% endif %}
+      <span class="eyebrow">ITEM REPORT</span>
+      <h1>{{ report.title }}</h1>
+      <div class="detail-facts"><span>⌖ <b>{{ report.location }}</b></span><span>▦ <b>{{ report.item_date|date:"F j, Y" }}</b></span></div>
+      <h2>About this item</h2><p class="detail-description">{{ report.description|linebreaksbr }}</p>
+      <div class="reporter-box"><span class="reporter-avatar">{{ report.owner.username|first|upper }}</span><span><small>Reported by</small><b>{{ report.owner.username }}</b></span><span class="reporter-kind">{{ report.get_kind_display }} item</span></div>
+      {% if user.is_authenticated and user.pk == report.owner_id %}
+        <div class="owner-actions">
+          <a class="button button-outline" href="{% url 'report_edit' report.pk %}">Edit report</a>
+          {% if not report.is_resolved %}<form method="post" action="{% url 'report_resolve' report.pk %}">{% csrf_token %}<button class="button button-primary" type="submit">Mark resolved</button></form>{% endif %}
+          <form method="post" action="{% url 'report_delete' report.pk %}" data-confirm="Delete this report permanently?">{% csrf_token %}<button class="button button-danger" type="submit">Delete</button></form>
+        </div>
+      {% else %}
+        <div class="kindness-note"><span>♡</span><p>Think this might be yours? Reach out to <b>{{ report.owner.username }}</b> through your campus community.</p></div>
+      {% endif %}
+    </article>
+  </div>
+</section>
+{% endblock %}

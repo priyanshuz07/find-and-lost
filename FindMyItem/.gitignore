@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+db.sqlite3
+media/*
+!media/.gitkeep
+!media/report_photos/
+media/report_photos/*
+!media/report_photos/sample_reports/
+media/report_photos/sample_reports/*
+!media/report_photos/sample_reports/*.png
+.env

@@ -1,0 +1,53 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f26b38">
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+  <title>{% block title %}FindMyItem{% endblock %} · FindMyItem</title>
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+  <script defer src="{% static 'js/main.js' %}"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="{% url 'home' %}" aria-label="FindMyItem home">
+        <span class="brand-mark">f</span><span>findmy<span class="brand-accent">item</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="{% url 'report_list' %}">Browse items</a>
+        <a href="{% url 'report_create' 'lost' %}">I lost something</a>
+        <a href="{% url 'report_create' 'found' %}">I found something</a>
+      </nav>
+      <div class="nav-account">
+        {% if user.is_authenticated %}
+          <span class="welcome">Hi, {{ user.username }}</span>
+          <form method="post" action="{% url 'logout' %}" class="inline-form">
+            {% csrf_token %}<button class="button button-outline button-small" type="submit">Log out</button>
+          </form>
+        {% else %}
+          <a class="login-link" href="{% url 'login' %}">Log in</a>
+          <a class="button button-primary button-small" href="{% url 'signup' %}">Join FindMyItem</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+  <main>
+    {% if messages %}
+      <div class="messages wrap">
+        {% for message in messages %}<div class="message message-{{ message.tags }}">{{ message }}</div>{% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-content">
+      <a class="brand footer-brand" href="{% url 'home' %}"><span class="brand-mark">f</span><span>findmy<span class="brand-accent">item</span></span></a>
+      <p>A little help goes a long way. Made for campus communities.</p>
+      <span>© 2026 FindMyItem</span>
+    </div>
+  </footer>
+</body>
+</html>

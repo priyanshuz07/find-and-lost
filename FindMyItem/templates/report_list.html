@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Browse reports{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="wrap"><span class="eyebrow">CAMPUS COMMUNITY BOARD</span><h1>Every item has a way home.</h1><p>Search recent lost and found reports from your campus community.</p>
+  <form class="search-bar browse-search" method="get">
+    <span class="search-icon" aria-hidden="true">⌕</span><input type="search" name="q" value="{{ query }}" placeholder="Search by item name or location" aria-label="Search reports">
+    {% if selected_kind %}<input type="hidden" name="kind" value="{{ selected_kind }}">{% endif %}
+    <button class="button button-primary" type="submit">Search</button>
+  </form>
+  <div class="filter-row"><a class="filter-pill {% if not selected_kind %}selected{% endif %}" href="{% url 'report_list' %}{% if query %}?q={{ query|urlencode }}{% endif %}">All items</a><a class="filter-pill {% if selected_kind == 'lost' %}selected{% endif %}" href="{% url 'report_list' %}?kind=lost{% if query %}&amp;q={{ query|urlencode }}{% endif %}">Lost</a><a class="filter-pill {% if selected_kind == 'found' %}selected{% endif %}" href="{% url 'report_list' %}?kind=found{% if query %}&amp;q={{ query|urlencode }}{% endif %}">Found</a></div>
+</div></section>
+<section class="section wrap list-section">
+  <div class="section-heading"><div><span class="eyebrow">RECENT REPORTS</span><h2>{% if query %}Results for “{{ query }}”{% elif selected_kind %}{{ selected_kind|title }} items{% else %}Browse all reports{% endif %}</h2><p>{{ reports|length }} report{{ reports|length|pluralize }} to explore.</p></div></div>
+  <div class="item-grid">
+    {% for report in reports %}{% include "includes/report_card.html" with report=report %}{% empty %}
+      <div class="empty-card empty-wide"><span>⌕</span><h3>No matching items</h3><p>Try another search, or post a report to help someone else.</p><a class="button button-primary" href="{% url 'report_create' 'lost' %}">Post a report</a></div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

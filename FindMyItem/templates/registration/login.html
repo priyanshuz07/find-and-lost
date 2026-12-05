@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<section class="form-page"><div class="form-wrap auth-wrap"><div class="form-heading"><span class="eyebrow">WELCOME BACK</span><h1>Good to see you.</h1><p>Log in to manage your item reports.</p></div>
+  <form method="post" class="form-card">{% csrf_token %}
+    {% if form.errors %}<div class="form-errors">Your username or password didn't match. Please try again.</div>{% endif %}
+    <div class="field-group"><label for="{{ form.username.id_for_label }}">Username</label>{{ form.username }}</div>
+    <div class="field-group"><label for="{{ form.password.id_for_label }}">Password</label>{{ form.password }}</div>
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    <button class="button button-primary submit-button" type="submit">Log in <span>→</span></button>
+    <p class="auth-switch">New to FindMyItem? <a href="{% url 'signup' %}">Create an account</a></p>
+  </form>
+</div></section>
+{% endblock %}

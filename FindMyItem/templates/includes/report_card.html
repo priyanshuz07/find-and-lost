@@ -1,0 +1,15 @@
+{% load static %}
+<article class="item-card">
+  <a class="card-image" href="{% url 'report_detail' report.pk %}">
+    {% if report.photo %}<img src="{{ report.photo.url }}" alt="{{ report.title }}">
+    {% else %}<img src="{% static 'images/item-placeholder.svg' %}" alt="Illustration placeholder for {{ report.title }}">{% endif %}
+    <span class="status-badge {{ report.kind }}">{{ report.get_kind_display }}</span>
+    {% if report.is_resolved %}<span class="resolved-badge">Resolved</span>{% endif %}
+  </a>
+  <div class="card-body">
+    <div class="card-meta"><span>{{ report.item_date|date:"M j, Y" }}</span><span class="meta-separator">·</span><span>⌖ {{ report.location }}</span></div>
+    <h3><a href="{% url 'report_detail' report.pk %}">{{ report.title }}</a></h3>
+    <p>{{ report.description|truncatechars:92 }}</p>
+    <a class="card-link" href="{% url 'report_detail' report.pk %}">View details <span>→</span></a>
+  </div>
+</article>
